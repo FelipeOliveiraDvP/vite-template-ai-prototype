@@ -1,32 +1,14 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Follow AGENTS.md and read the relevant source-of-truth documents in docs/.
+  Write OpenSpec artifacts in English. Write the PRD and user-facing UI in Brazilian Portuguese.
+  This is a neutral, navigable prototype. Derive product requirements from the PRD and approved references, and describe backend behavior through mock HTTP contracts.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+rules:
+  proposal:
+    - Identify affected source-of-truth documents and record material assumptions.
+  specs:
+    - Specify observable user journeys, relevant states, and mock contracts without inventing requirements.
+  tasks:
+    - Include updating affected documents in docs/ and validating the relevant journeys.
