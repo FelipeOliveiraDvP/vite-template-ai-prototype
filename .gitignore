@@ -131,3 +131,8 @@ dist
 
 .DS_Store
 .vitest/
+
+# Generated test and Storybook output
+playwright-report/
+test-results/
+storybook-static/
