@@ -39,7 +39,9 @@ Mantine is the exclusive UI component framework. Do not introduce Tailwind CSS, 
 
 ## Mantine documentation and agent skills
 
-Before using unfamiliar components, hooks, or APIs, consult the Mantine MCP server, [official docs](https://mantine.dev/), and relevant [Mantine UI examples](https://ui.mantine.dev/). If the MCP server is unavailable, use [llms.txt](https://mantine.dev/llms.txt) and the [Styles API reference](https://mantine.dev/styles/styles-api/). Verify the APIs against the installed release, especially when an upstream skill targets another Mantine major. Do not invent props or rely on deprecated APIs.
+Before choosing components for a new interface or a material interaction change, inspect reusable project components and use the Mantine MCP server configured in `opencode.json` to find suitable Mantine options. Use `search_docs` or `list_items` to discover candidates, `get_item_doc` to review their behavior and states, and `get_item_props` or `get_api` when you need to confirm an API. Check the chosen component against the required behavior, responsive layout, and keyboard interaction.
+
+Consult the MCP server before using unfamiliar Mantine hooks or APIs as well. If it is unavailable, use the [official docs](https://mantine.dev/), including [llms.txt](https://mantine.dev/llms.txt) and the [Styles API reference](https://mantine.dev/styles/styles-api/), and consult [Mantine UI examples](https://ui.mantine.dev/) for composition patterns as needed. Verify APIs against the installed release, especially when an upstream skill targets another Mantine major. Do not invent props or rely on deprecated APIs.
 
 - `mantine-form`: forms, validation, and form context.
 - `mantine-combobox`: advanced selection components.
@@ -54,7 +56,8 @@ Translate generic skill recommendations into the project's Mantine conventions.
 ## Theming and components
 
 - Isolate `createTheme` and shared visual decisions in `src/theme/`, applied through `MantineProvider`. Use theme tokens, CSS variables, semantic colors, component defaults, and the Styles API. Avoid duplicating values or hardcoding theme decisions across pages.
-- Prefer native Mantine components. Use `AppShell` for administrative layouts and `Group`, `Stack`, `Flex`, `Grid`, or `SimpleGrid` for composition. Use colocated CSS Modules for complex layout and component-specific styling.
+- Use Mantine's default theme and component styles when `docs/design-system.md` has no approved product design decisions. Template comments and bundled demo descriptions do not count as approved design decisions. Apply approved decisions where specified and keep Mantine defaults for the rest. Do not invent branding, tokens, or global visual overrides to fill gaps.
+- Prefer a native Mantine component when it meets the requirements. Otherwise, compose Mantine components and reuse suitable project compositions. Build a custom component on Mantine primitives only when those options do not meet the requirements. Use `AppShell` for administrative layouts and `Group`, `Stack`, `Flex`, `Grid`, or `SimpleGrid` for composition. Use colocated CSS Modules for complex layout and component-specific styling.
 - Keep layouts in `src/components/layout/` and reusable compositions in `src/components/shared/`. Avoid wrappers that only rename Mantine primitives. Use Tabler Icons exclusively and provide accessible labels for icon-only actions.
 - Use `@mantine/form` for non-trivial forms and Zod for schema and contract validation where appropriate. Provide visible labels, required-field indicators, actionable validation and error messages, submission states, success feedback, and keyboard access.
 

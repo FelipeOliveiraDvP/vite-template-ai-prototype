@@ -15,6 +15,14 @@
 - Refresh preserves the session in the same tab where browser storage is available; logout removes it and requires another login.
 - Desktop navigation is visible, and mobile navigation opens and closes by keyboard. Unknown routes offer a way back to the entry point.
 
+## Analytical dashboard demo
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| DASH-01 | A signed-in visitor opens `/dashboard` | The screen loads | The 7-day selection shows 3,842 sample conversations and the recent-conversations table. |
+| DASH-02 | The dashboard is open | The visitor selects 30 or 90 days by pointer or keyboard | The period, indicators, chart grouping, and channel breakdown update together. Recent sample conversations stay visible. |
+| DASH-03 | A report period is selected | The visitor exports the report | The CSV filename and contents match that period, including the indicators, chart buckets, channel shares, and recent conversations. |
+
 ## Users demo and shared API
 
 | ID | Given | When | Then |
