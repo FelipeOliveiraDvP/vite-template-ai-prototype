@@ -28,6 +28,9 @@ export default defineConfig({
     ignorePatterns: ['**/*.{mjs,cjs,js,d.ts,d.mts}', 'dist', 'storybook-static'],
     options: { typeAware: true, typeCheck: true },
   },
+  staged: {
+    '**/*.{ts,tsx}': 'vp lint',
+  },
   plugins: lazyPlugins(() => [
     react(),
     {

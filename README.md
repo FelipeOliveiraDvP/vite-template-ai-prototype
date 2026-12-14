@@ -53,3 +53,11 @@ pnpm run storybook:build         # build the component catalog
 ```
 
 Vitest runs `src/**/*.test.{ts,tsx}` through Vite Plus. Playwright runs browser tests in `tests/e2e/`; set `PLAYWRIGHT_PORT` if another workspace already uses port 4173. If you update MSW, regenerate its checked-in worker with `pnpm exec msw init public/ --save`.
+
+## Git hooks and commit messages
+
+`pnpm install` sets up Husky. If lifecycle scripts were skipped during installation, run `pnpm run prepare` from the repository root to enable the hooks.
+
+- Before a commit, Oxlint checks staged TypeScript files using the rules in `vite.config.ts`. Fix and stage any reported issues, then retry the commit.
+- Commitlint validates the message before Git creates the commit. GitHub Actions also validates commits introduced by the pull request.
+- Follow the [commit message instructions](.github/commit-message-instructions.md), for example `fix(auth): corrija a validação do e-mail`. The VS Code commit message generator uses the same instructions.

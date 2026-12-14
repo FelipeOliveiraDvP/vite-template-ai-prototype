@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "husky",
     "dev": "vp dev",
     "build": "tsc && vp build",
     "build:analyze": "vp build --mode analyze",
@@ -42,6 +43,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.66.0",
     "@storybook/addon-themes": "^11.0.0",
@@ -53,6 +56,7 @@
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.1",
     "@vitejs/plugin-react": "^6.0.0",
+    "husky": "9.1.7",
     "jsdom": "^31.0.0",
     "knip": "^6.47.0",
     "msw": "^3.0.10",
@@ -76,7 +80,12 @@
     ]
   },
   "knip": {
-    "ignore": [".agents/skills/**", ".claude/skills/**", ".github/skills/**", ".opencode/skills/**"],
+    "ignore": [
+      ".agents/skills/**",
+      ".claude/skills/**",
+      ".github/skills/**",
+      ".opencode/skills/**"
+    ],
     "ignoreDependencies": [
       "@faker-js/faker",
       "@mantine/charts",

@@ -27,6 +27,10 @@ Write all user-facing interface text and the PRD in Brazilian Portuguese. Use En
 - Use OpenSpec for substantial changes to requirements, contracts, or cross-feature workflows. Small, well-scoped changes can go directly to implementation. Respect explicit requests to use or skip OpenSpec; do not make formal artifacts a prerequisite for every request.
 - Update affected source-of-truth documents in either workflow. Keep requirements, navigation, screen states, contracts, and acceptance criteria consistent with each other.
 
+## Commit messages
+
+When proposing or creating a commit, use Conventional Commits: a lowercase English type, an optional English scope, and a concise imperative description in Brazilian Portuguese. Use the staged diff and follow [the commit message instructions](.github/commit-message-instructions.md). If a hook rejects a commit, fix the staged code or the message and retry without bypassing the hook.
+
 ## Technology stack
 
 React, TypeScript, Vite Plus, pnpm, Mantine v9 (Core, Form, Hooks, Charts, Notifications, Modals, and Dates), Tabler Icons, CSS Modules, React Router, TanStack Query, Mock Service Worker, Zod, Playwright, and Storybook. Use installed package versions as the compatibility source of truth.
