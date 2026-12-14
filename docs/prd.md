@@ -21,3 +21,11 @@ Preencha estas seções para o protótipo derivado deste template. A demonstraç
 ## Referências, premissas e questões em aberto
 
 <!-- Vincule o Figma ou outros exemplos aprovados. Registre premissas e decisões pendentes. -->
+
+## Exemplo de referência: usuários
+
+A área privada inclui uma página de usuários para validar o contrato da API e servir de referência para novos fluxos. É possível listar, buscar por nome ou e-mail, filtrar por situação, ordenar, paginar, cadastrar, editar e excluir usuários com confirmação.
+
+Cada registro fictício tem nome, e-mail, situação e data de cadastro. A API simulada valida os dados e impede e-mails duplicados. O formulário exibe os erros devolvidos pela API sem descartar os dados preenchidos. As alterações duram até recarregar a página. O cadastro de demonstração é independente da conta de acesso do protótipo.
+
+Consulte as [especificações de tela](screen-specifications.md), os [contratos da API](mock-contracts.md) e os [critérios de aceitação](acceptance-criteria.md).

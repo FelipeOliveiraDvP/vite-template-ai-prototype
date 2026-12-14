@@ -1,15 +1,23 @@
 import { type ReactNode, useRef } from 'react';
-import { IconLayoutDashboard, IconLogout } from '@tabler/icons-react';
+import { IconLayoutDashboard, IconLogout, IconUsers } from '@tabler/icons-react';
 import { AppShell, Burger, Button, Group, NavLink, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 
+const navigationItems = [
+  { page: 'dashboard', label: 'Painel', Icon: IconLayoutDashboard },
+  { page: 'users', label: 'Usuários', Icon: IconUsers },
+] as const;
+
+type PrivatePage = (typeof navigationItems)[number]['page'];
+
 interface PrivateLayoutProps {
   children: ReactNode;
-  onDashboard: () => void;
+  activePage: PrivatePage;
+  onNavigate: (page: PrivatePage) => void;
   onLogout: () => void;
 }
 
-export function PrivateLayout({ children, onDashboard, onLogout }: PrivateLayoutProps) {
+export function PrivateLayout({ children, activePage, onNavigate, onLogout }: PrivateLayoutProps) {
   const [opened, { toggle, close }] = useDisclosure();
   const menuButton = useRef<HTMLButtonElement>(null);
   const main = useRef<HTMLElement>(null);
@@ -56,19 +64,24 @@ export function PrivateLayout({ children, onDashboard, onLogout }: PrivateLayout
         p="sm"
         visibleFrom={opened ? undefined : 'sm'}
       >
-        <NavLink
-          component="button"
-          type="button"
-          active
-          aria-current="page"
-          label="Painel"
-          leftSection={<IconLayoutDashboard size={18} aria-hidden="true" />}
-          onClick={() => {
-            close();
-            onDashboard();
-            main.current?.focus();
-          }}
-        />
+        {navigationItems.map(({ page, label, Icon }) => (
+          <NavLink
+            key={page}
+            component="button"
+            type="button"
+            active={activePage === page}
+            aria-current={activePage === page ? 'page' : undefined}
+            label={label}
+            leftSection={<Icon size={18} aria-hidden="true" />}
+            onClick={() => {
+              close();
+              if (activePage !== page) {
+                onNavigate(page);
+              }
+              main.current?.focus();
+            }}
+          />
+        ))}
       </AppShell.Navbar>
       <AppShell.Main ref={main} tabIndex={-1} bg="var(--mantine-color-default-hover)">
         {children}

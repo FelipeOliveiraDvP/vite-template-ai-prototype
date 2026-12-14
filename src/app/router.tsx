@@ -4,19 +4,22 @@ import {
   createBrowserRouter,
   Navigate,
   Outlet,
+  useMatch,
   useNavigate,
   useOutletContext,
 } from 'react-router-dom';
 import { notifications } from '@mantine/notifications';
+import { ApiError } from '../api/response';
 import { AuthLayout } from '../components/layout/AuthLayout';
 import { PrivateLayout } from '../components/layout/PrivateLayout';
 import { StatusPage } from '../components/shared/StatusPage';
 import type { Session } from '../features/auth/contract';
 import { demoCredentials } from '../features/auth/demoCredentials';
-import { InvalidCredentialsError, login } from '../features/auth/login';
+import { login } from '../features/auth/login';
 import { LoginForm } from '../features/auth/LoginForm';
 import { sessionStore } from '../features/auth/sessionStorage';
 import { DashboardPage } from '../pages/DashboardPage';
+import { UsersPage } from '../pages/UsersPage';
 
 interface SessionContext {
   session: Session | null;
@@ -45,8 +48,8 @@ function LoginRoute() {
   let error: string | undefined;
   if (mutation.isError) {
     error =
-      mutation.error instanceof InvalidCredentialsError
-        ? 'E-mail ou senha incorretos.'
+      mutation.error instanceof ApiError
+        ? mutation.error.message
         : 'Não foi possível entrar. Tente novamente.';
   }
 
@@ -69,8 +72,9 @@ function LoginRoute() {
   );
 }
 
-function DashboardRoute() {
+function PrivateRoute() {
   const { session, updateSession } = useOutletContext<SessionContext>();
+  const isUsersPage = useMatch('/users');
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -80,16 +84,22 @@ function DashboardRoute() {
 
   return (
     <PrivateLayout
-      onDashboard={() => navigate('/dashboard', { replace: true })}
+      activePage={isUsersPage ? 'users' : 'dashboard'}
+      onNavigate={(target) => navigate(`/${target}`)}
       onLogout={() => {
         queryClient.clear();
         notifications.clean();
         updateSession(null);
       }}
     >
-      <DashboardPage name={session.user.name} />
+      <Outlet context={session} />
     </PrivateLayout>
   );
+}
+
+function DashboardRoute() {
+  const session = useOutletContext<Session>();
+  return <DashboardPage name={session.user.name} />;
 }
 
 export const router = createBrowserRouter([
@@ -106,7 +116,13 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/login" replace /> },
       { path: '/login', element: <LoginRoute /> },
-      { path: '/dashboard', element: <DashboardRoute /> },
+      {
+        element: <PrivateRoute />,
+        children: [
+          { path: '/dashboard', element: <DashboardRoute /> },
+          { path: '/users', element: <UsersPage /> },
+        ],
+      },
       {
         path: '*',
         element: (

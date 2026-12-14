@@ -14,3 +14,16 @@
 - The prefilled demo login opens `/dashboard` with a welcome message. Incorrect credentials show an actionable error and can be retried.
 - Refresh preserves the session in the same tab where browser storage is available; logout removes it and requires another login.
 - Desktop navigation is visible, and mobile navigation opens and closes by keyboard. Unknown routes offer a way back to the entry point.
+
+## Users demo and shared API
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| USERS-01 | A visitor without a session | They visit `/users` | They are redirected to `/login`. |
+| USERS-02 | The seeded directory | A signed-in visitor changes pages, applies search and status filters, or changes ordering | The visible records and filtered count match the API response. |
+| USERS-03 | A user opens the create or edit dialog | They submit valid values | The list refreshes and shows feedback. |
+| USERS-04 | A user enters an existing email address | They submit the dialog | The API returns `409` and the page displays the email error without losing input. |
+| USERS-05 | A user chooses to delete a record | They cancel or confirm | Cancel preserves the record; confirmation removes it and keeps pagination within range. |
+| API-01 | A caller sends an invalid body or an invalid list parameter directly | The API handles the request | It responds with `400 INVALID_INPUT` and the standard error envelope. |
+| API-02 | A caller updates or deletes an unknown user | The API handles the request | It returns `404 USER_NOT_FOUND` with `errors: []`. |
+| API-03 | A caller sends incorrect demo credentials | The API rejects the login | It returns `401 INVALID_CREDENTIALS` with the standard error envelope. |
