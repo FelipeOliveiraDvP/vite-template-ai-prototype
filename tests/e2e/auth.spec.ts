@@ -8,9 +8,9 @@ test('signs in, restores the tab session and signs out', async ({ page, isMobile
 
   await page.getByLabel('E-mail').press('Enter');
   await expect(page).toHaveURL('/dashboard');
-  await expect(page.getByRole('heading', { name: 'Boas-vindas, Administrador!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dashboard Analítico' })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Painel' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dashboard Analítico' })).toBeVisible();
 
   const nav = page.getByRole('navigation', { name: 'Navegação principal' });
   if (isMobile) {

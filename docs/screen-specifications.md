@@ -14,6 +14,14 @@ Repeat the outline below for each screen.
 
 <!-- Cover loading, empty, success, failure, responsive behavior, and keyboard interaction as applicable. -->
 
+## Analytical dashboard demo (`/dashboard`)
+
+Show four indicators (total conversations, autonomous AI resolution, average first-response time, and satisfaction), a grouped volume chart, channel shares, and the most recent sample conversations. Label the data as demonstrative.
+
+- Start at 7 days and allow switching to 30 or 90 days by pointer or keyboard. Refresh the indicators, volume chart, and channel shares together. Show daily buckets for 7 days, weekly buckets for 30 days, and 15-day buckets for 90 days. The recent sample conversations belong to all three periods.
+- Export a UTF-8 CSV for the selected period, including the displayed indicators, volume buckets, channel breakdown, and recent conversations. Exporting does not navigate away or change the selection.
+- Use deterministic local sample data. The screen does not wait on a network request or represent live metrics. See the [design system](design-system.md) for responsive behavior.
+
 ## Users demo (`/users`)
 
 The private users page demonstrates the [users mock contracts](mock-contracts.md#users-demo) and identifies the records as synthetic. The primary action opens the create dialog. The list exposes name, email, status, creation date, and per-record edit and delete controls.

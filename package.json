@@ -88,10 +88,8 @@
     ],
     "ignoreDependencies": [
       "@faker-js/faker",
-      "@mantine/charts",
       "@mantine/dates",
-      "dayjs",
-      "recharts"
+      "dayjs"
     ]
   }
 }

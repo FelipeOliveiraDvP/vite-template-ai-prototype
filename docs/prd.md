@@ -22,6 +22,10 @@ Preencha estas seções para o protótipo derivado deste template. A demonstraç
 
 <!-- Vincule o Figma ou outros exemplos aprovados. Registre premissas e decisões pendentes. -->
 
+## Exemplo de referência: painel analítico
+
+O painel da área privada demonstra como acompanhar volume de conversas, resolução pela IA, tempo de primeira resposta e satisfação dos clientes. Com dados fictícios, é possível comparar períodos de 7, 30 e 90 dias, ver a distribuição por canal e as conversas recentes e exportar o relatório selecionado em CSV. O painel não representa métricas em tempo real.
+
 ## Exemplo de referência: usuários
 
 A área privada inclui uma página de usuários para validar o contrato da API e servir de referência para novos fluxos. É possível listar, buscar por nome ou e-mail, filtrar por situação, ordenar, paginar, cadastrar, editar e excluir usuários com confirmação.

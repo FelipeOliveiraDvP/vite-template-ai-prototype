@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   createBrowserRouter,
@@ -8,6 +8,7 @@ import {
   useNavigate,
   useOutletContext,
 } from 'react-router-dom';
+import { Text } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { ApiError } from '../api/response';
 import { AuthLayout } from '../components/layout/AuthLayout';
@@ -18,8 +19,11 @@ import { demoCredentials } from '../features/auth/demoCredentials';
 import { login } from '../features/auth/login';
 import { LoginForm } from '../features/auth/LoginForm';
 import { sessionStore } from '../features/auth/sessionStorage';
-import { DashboardPage } from '../pages/DashboardPage';
 import { UsersPage } from '../pages/UsersPage';
+
+const DashboardPage = lazy(async () => ({
+  default: (await import('../pages/DashboardPage')).DashboardPage,
+}));
 
 interface SessionContext {
   session: Session | null;
@@ -85,6 +89,7 @@ function PrivateRoute() {
   return (
     <PrivateLayout
       activePage={isUsersPage ? 'users' : 'dashboard'}
+      userName={session.user.name}
       onNavigate={(target) => navigate(`/${target}`)}
       onLogout={() => {
         queryClient.clear();
@@ -95,11 +100,6 @@ function PrivateRoute() {
       <Outlet context={session} />
     </PrivateLayout>
   );
-}
-
-function DashboardRoute() {
-  const session = useOutletContext<Session>();
-  return <DashboardPage name={session.user.name} />;
 }
 
 export const router = createBrowserRouter([
@@ -119,7 +119,20 @@ export const router = createBrowserRouter([
       {
         element: <PrivateRoute />,
         children: [
-          { path: '/dashboard', element: <DashboardRoute /> },
+          {
+            path: '/dashboard',
+            element: (
+              <Suspense
+                fallback={
+                  <Text role="status" c="dimmed">
+                    Carregando o painel…
+                  </Text>
+                }
+              >
+                <DashboardPage />
+              </Suspense>
+            ),
+          },
           { path: '/users', element: <UsersPage /> },
         ],
       },

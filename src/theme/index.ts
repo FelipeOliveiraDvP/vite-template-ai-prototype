@@ -1,6 +1,3 @@
 import { createTheme } from '@mantine/core';
 
-export const theme = createTheme({
-  primaryColor: 'dark',
-  defaultRadius: 'sm',
-});
+export const theme = createTheme({});
