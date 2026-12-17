@@ -2,6 +2,15 @@
 command = "npx"
 args = ["-y", "@mantine/mcp-server@9.9.1"]
 
+[mcp_servers.mantine.tools.list_items]
+approval_mode = "approve"
+
+[mcp_servers.mantine.tools.get_item_doc]
+approval_mode = "approve"
+
 [mcp_servers.playwright]
 command = "npx"
 args = ["-y", "@playwright/mcp@0.0.87", "--browser", "chromium", "--headless", "--isolated"]
+
+[mcp_servers.playwright.tools.browser_navigate]
+approval_mode = "approve"
